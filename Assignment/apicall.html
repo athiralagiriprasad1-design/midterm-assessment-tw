@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products & Cart</title>
+
+<style>
+#main{
+    
+    display: flex;
+    gap: 30px;
+     border: 2px solid black;
+      justify-content: space-between;
+
+
+}
+#products{
+    margin: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+  
+
+}
+
+
+.card{
+    width: 250px;
+    height: 200px;
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    background-color:whitesmoke;
+}
+
+.img{
+    width: 100%;
+    height: 140px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="main">
+
+    <div>
+        <div id="products"></div>
+    </div>
+   <div id="details" style="width:300px; border:2px solid black; padding:10px;"></div>
+
+</div>
+
+<script>
+function api(){
+    fetch("https://dummyjson.com/products")
+    .then(res => res.json())
+    .then(data => display(data.products))
+}
+api()
+
+function display(product){
+    console.log(product)
+    let container = document.getElementById("products")
+    let details=document.getElementById("details")
+
+    product.forEach(a => {
+        let card = document.createElement("div")
+        card.className = "card"
+
+        let img = document.createElement("img")
+        img.src = a.thumbnail
+        img.className = "img"
+
+        card.addEventListener("click", function () {
+      details.innerHTML = ""  
+
+      let dImg = document.createElement("img")
+      dImg.src = a.thumbnail
+      dImg.style.width = "100%"
+
+      let dTitle = document.createElement("h3")
+      dTitle.innerText = a.title
+
+      let dDesc = document.createElement("p")
+      dDesc.innerText = a.description
+
+      details.append(dImg, dTitle, dDesc)
+
+
+
+
+        })
+
+        let title = document.createElement("h4")
+        title.innerText = a.title
+        card.append(img)
+        card.append(title)
+        container.appendChild(card)
+    })
+}
+
+
+
+</script>
+
+</body>
+</html>
